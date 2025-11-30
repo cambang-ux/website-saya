@@ -1,0 +1,337 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Background lembut */
+body {
+  background: linear-gradient(135deg, #74b9ff, #a29bfe);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  /* awalnya sembunyikan elemen sampai JS menambahkan class .loaded */
+}
+
+/* Card profil */
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(.2,.9,.3,1), opacity 0.6s;
+}
+
+/* Setelah body mendapat class loaded, munculkan container */
+body.loaded .container {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Foto profil bulat dengan animasi */
+.foto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 4px solid #0984e3;
+  transform: scale(0.95) translateY(8px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(.22,.9,.3,1), opacity 0.6s;
+}
+
+/* Foto muncul sedikit terlambat dari container */
+body.loaded .foto {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+
+/* Judul dan teks */
+h1 {
+  font-size: 28px;
+  color: #2d3436;
+  transform: translateY(6px);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+body.loaded h1 {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.18s;
+}
+
+p {
+  margin-top: 10px;
+  color: #636e72;
+  transform: translateY(6px);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+body.loaded p {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.24s;
+}
+
+/* Tombol — gaya modern + efek glow saat hover */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #0984e3;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s;
+  box-shadow: 0 6px 18px rgba(9,132,227,0.25);
+}
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(9,132,227,0.35);
+  background-color: #1e90ff;
+}
+
+/* Fokus aksesibilitas */
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(9,132,227,0.18);
+}
+
+/* Tombol kecil animasi ripple sederhana (opsional lewat JS) */
+button::after {
+  content: "";
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Responsif sederhana */
+@media (max-width: 420px) {
+  .container {
+    width: 92%;
+    padding: 22px;
+  }
+  .foto {
+    width: 120px;
+    height: 120px;
+  }
+}
+/* Ikon sosial media */
+.sosmed {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.sosmed img {
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-radius: 50%;
+}
+
+.sosmed img:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+/* ----------------------- */
+/*     GALERI FOTO         */
+/* ----------------------- */
+
+.galeri {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.25);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    animation: fade 0.6s ease;
+}
+
+.galeri h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 20px;
+}
+
+.grid-galeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.grid-galeri img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform .3s ease, box-shadow .3s;
+    cursor: pointer;
+}
+
+.grid-galeri img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* animasi muncul */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ----------------------- */
+/*          NAVBAR         */
+/* ----------------------- */
+
+.navbar {
+    width: 100%;
+    padding: 15px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.logo {
+    color: #2d3436;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #2d3436;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    background: rgba(255,255,255,0.6);
+}
+/* Halaman About */
+.about-container {
+    width: 90%;
+    max-width: 700px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 120px auto 20px auto;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    animation: fade 0.6s ease;
+}
+
+.about-container h1 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #2d3436;
+}
+
+.about-container p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+}
+/* ------------------------------- */
+/* RESPONSIVE UNTUK SMARTPHONE    */
+/* ------------------------------- */
+
+@media (max-width: 480px) {
+
+    /* Container utama Home */
+    .container {
+        width: 92%;
+        padding: 20px;
+        margin-top: 80px;
+    }
+
+    .foto {
+        width: 120px;
+        height: 120px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    /* Sosial media */
+    .sosmed img {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Navbar */
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    /* Galeri */
+    .galeri {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .grid-galeri img {
+        height: 130px;
+    }
+
+    /* About page */
+    .about-container {
+        width: 92%;
+        padding: 20px;
+        margin-top: 100px;
+    }
+
+    .about-container p {
+        font-size: 16px;
+    }
+}
